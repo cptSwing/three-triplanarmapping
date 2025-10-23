@@ -1,8 +1,9 @@
 import { LinearSRGBColorSpace, RepeatWrapping, SRGBColorSpace, Texture, TextureLoader } from 'three';
+import { MapNames } from '../types/types';
 
 const textureLoader = new TextureLoader();
 
-const testTextures = loadAsyncTextures({
+const testTextures = loadTextures({
     mapX: '/textures/Testing_basecolorX.png',
     mapY: '/textures/Testing_basecolorY.png',
     mapZ: '/textures/Testing_basecolorZ.png',
@@ -14,7 +15,7 @@ const testTextures = loadAsyncTextures({
     roughnessMapZ: '/textures/Testing_roughnessZ.png',
 });
 
-const terrainTextures = loadAsyncTextures({
+const terrainTextures = loadTextures({
     mapX: '/textures/Terrain_basecolorX.png',
     mapY: '/textures/Terrain_basecolorY.png',
     mapZ: '/textures/Terrain_basecolorZ.png',
@@ -26,7 +27,7 @@ const terrainTextures = loadAsyncTextures({
     roughnessMapZ: '/textures/Terrain_roughnessZ.png',
 });
 
-const metalTextures = loadAsyncTextures({
+const metalTextures = loadTextures({
     mapX: '/textures/Metal_basecolorX.png',
     mapY: '/textures/Metal_basecolorY.png',
     mapZ: '/textures/Metal_basecolorZ.png',
@@ -40,13 +41,16 @@ const metalTextures = loadAsyncTextures({
 
 export { testTextures, terrainTextures, metalTextures };
 
-async function loadAsyncTextures(urls: Record<string, string>) {
-    const textures: Record<string, Texture> = {};
-    for (let key in urls) {
-        textures[key] = await textureLoader.loadAsync(urls[key]);
+function loadTextures(urls: TextureURls) {
+    const textures: Partial<Record<MapNames, Texture>> = {};
+
+    let key: keyof TextureURls;
+    for (key in urls) {
+        textures[key] = textureLoader.load(urls[key]);
     }
+
     changeTextureProperties(textures);
-    return textures;
+    return textures as Record<MapNames, Texture>;
 }
 
 function changeTextureProperties(textures: Record<string, Texture>) {
@@ -61,3 +65,7 @@ function changeTextureProperties(textures: Record<string, Texture>) {
         map.wrapT = RepeatWrapping;
     }
 }
+
+/* Local types */
+
+type TextureURls = Record<MapNames, string>;

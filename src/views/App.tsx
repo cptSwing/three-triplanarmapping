@@ -2,7 +2,7 @@ import Scene from '../components/Scene';
 
 const App = () => {
     return (
-        <div className='container h-dvh'>
+        <div className='h-dvh'>
             <Scene />
         </div>
     );

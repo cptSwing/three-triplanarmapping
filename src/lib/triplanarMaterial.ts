@@ -1,15 +1,16 @@
-import { MeshStandardMaterial, MeshStandardMaterialParameters, ShaderChunk, Texture } from 'three';
+import { MeshStandardMaterial, ShaderChunk } from 'three';
 import CustomShaderMaterial, { CSMPatchMap } from 'three-custom-shader-material/vanilla';
 import triplanarVertexShader from './shaders/triplanar_VERT.glsl';
 import triplanarFragmentShader from './shaders/triplanar_FRAG.glsl';
-import { testTextures } from './loadTextures';
+import { testTextures } from './textures';
+import { TriplanarMaterialParams, TriplanarShaderUniforms } from '../types/types';
 
 const { normal_fragment_begin } = ShaderChunk;
 const normal_fragment_begin_PATCHED = normal_fragment_begin.replace('vec3 normal = normalize( vNormal );', 'vec3 normal = normalize(triplanar_normal);');
 
 const { mapX, mapY, mapZ, normalMapX, normalMapY, normalMapZ, roughnessMapX, roughnessMapY, roughnessMapZ } = testTextures;
 
-export const triplanarDefaultUniforms: TriplanarUniforms = {
+const triplanarDefaultUniforms: TriplanarShaderUniforms = {
     u_mapY: {
         value: mapY,
     },
@@ -57,52 +58,15 @@ const triplanarDefaults: TriplanarDefaults = {
     uniforms: triplanarDefaultUniforms,
 };
 
-const createTriplanarMaterial = (params: TriplanarParams) => new CustomShaderMaterial({ ...triplanarDefaults, ...params });
+const createTriplanarMaterial = (params?: TriplanarMaterialParams) => new CustomShaderMaterial({ ...triplanarDefaults, ...params });
 
 export { createTriplanarMaterial };
 
 // Types
 
-type TriplanarParams = Pick<MeshStandardMaterialParameters, 'map' | 'metalness' | 'roughness'> & {
-    uniforms: TriplanarUniforms;
-};
-
-type TriplanarDefaults = TriplanarParams & {
+type TriplanarDefaults = TriplanarMaterialParams & {
     baseMaterial: typeof MeshStandardMaterial;
     vertexShader: string;
     fragmentShader: string;
     patchMap: CSMPatchMap;
-};
-
-type TriplanarUniforms = {
-    u_mapY: {
-        value: Texture;
-    };
-    u_mapZ: {
-        value: Texture;
-    };
-    u_normalMapX: {
-        value: Texture;
-    };
-    u_normalMapY: {
-        value: Texture;
-    };
-    u_normalMapZ: {
-        value: Texture;
-    };
-    u_roughnessMapX: {
-        value: Texture;
-    };
-    u_roughnessMapY: {
-        value: Texture;
-    };
-    u_roughnessMapZ: {
-        value: Texture;
-    };
-    u_mapScale: {
-        value: number;
-    };
-    u_blendExponent: {
-        value: number;
-    };
 };
