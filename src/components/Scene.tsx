@@ -3,8 +3,7 @@ import { Canvas } from '@react-three/fiber';
 import { MathUtils } from 'three';
 import { TeapotGeometry } from 'three-stdlib';
 import { useMemo } from 'react';
-import { metal_triplanar_MAT, mirrorMaterial, terrain_triplanar_MAT, testing_triplanar_MAT } from '../lib/materials';
-
+import { metal_triplanar_MAT, mirrorMaterial, terrain_triplanar_MAT, testing_triplanar_MAT, triplanarTest } from '../lib/materials';
 
 const Scene = () => {
     const teapotGeo_Memo = useMemo(() => new TeapotGeometry(2), []);
@@ -45,6 +44,8 @@ const Scene = () => {
             />
 
             <RoundedBox args={[5, 4, 3]} position={[0, 9, -6]} material={mirrorMaterial} />
+
+            <RoundedBox args={[3, 5, 3]} position={[5, 5, 4]} material={triplanarTest} />
 
             <axesHelper args={[5]} position={[0, 9, -6]} />
 

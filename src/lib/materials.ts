@@ -2,6 +2,7 @@ import { MeshStandardMaterial } from 'three';
 import { createTriplanarMaterial } from './triplanarMaterial';
 import { metalTextures, terrainTextures } from './textures';
 import { TriplanarMaterialParams } from '../types/types';
+import MeshTriplanarMaterial from '../classes/MeshTriplanarMaterial';
 
 const terrain_triplanarParams: TriplanarMaterialParams = {
     map: terrainTextures.mapX,
@@ -84,3 +85,15 @@ export const terrain_triplanar_MAT = createTriplanarMaterial(terrain_triplanarPa
 export const metal_triplanar_MAT = createTriplanarMaterial(metal_triplanarParams);
 
 export const mirrorMaterial = new MeshStandardMaterial({ metalness: 1, roughness: 0 });
+
+export const triplanarTest = new MeshTriplanarMaterial({
+    mapX: terrainTextures.mapX,
+    mapY: terrainTextures.mapY,
+    mapZ: terrainTextures.mapZ,
+    normalMapX: terrainTextures.normalMapX,
+    normalMapY: terrainTextures.normalMapY,
+    normalMapZ: terrainTextures.normalMapZ,
+    roughnessMapX: terrainTextures.roughnessMapX,
+    roughnessMapY: terrainTextures.roughnessMapY,
+    roughnessMapZ: terrainTextures.roughnessMapZ,
+});
